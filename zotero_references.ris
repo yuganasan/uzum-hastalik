@@ -1,0 +1,118 @@
+TY  - DATA
+AU  - Shikalgar, Anisa
+AU  - Savalkar, Ayush
+AU  - Bhasme, Avishkar
+AU  - Chavan, Snehal
+AU  - Nikam, Vaishnavi
+TI  - GVLiD: GrapeVine Leaf identification of the Diseases
+PB  - Mendeley Data
+PY  - 2026
+DO  - 10.17632/wkymf8bhcg.5
+ER  - 
+TY  - RPRT
+AU  - Hughes, David P.
+AU  - Salathé, Marcel
+TI  - An open access repository of images on plant health to enable the development of mobile disease diagnostics
+PY  - 2015
+UR  - https://arxiv.org/abs/1511.08060
+ER  - 
+TY  - JOUR
+AU  - Nasiri, Sajjad
+AU  - Khojastehnazhand, Mostafa
+TI  - Image processing based method for automatic detection of grape leaf diseases
+JO  - Iranian Journal of Biosystems Engineering
+VL  - 53
+IS  - 1
+SP  - 61
+EP  - 76
+PY  - 2022
+DO  - 10.22059/ijbse.2022.327192.665432
+ER  - 
+TY  - JOUR
+AU  - Karthik, R.
+AU  - Vardhan, Gadige Vishnu
+AU  - Khaitan, Shreyansh
+AU  - Harisankar, R. N. R.
+AU  - Menaka, R.
+AU  - Lingaswamy, Sindhia
+AU  - Won, Daehan
+TI  - A dual-track feature fusion model utilizing Group Shuffle Residual DeformNet and swin transformer for the classification of grape leaf diseases
+JO  - Scientific Reports
+VL  - 14
+SP  - 14510
+PY  - 2024
+DO  - 10.1038/s41598-024-64072-x
+ER  - 
+TY  - JOUR
+AU  - Mathew, Midhun P.
+TI  - A comparative deep learning framework for grape leaf disease classification using EfficientNetB0, InceptionV3, and Xception
+JO  - Discover Applied Sciences
+VL  - 7
+SP  - 1222
+PY  - 2025
+DO  - 10.1007/s42452-025-07457-5
+ER  - 
+TY  - RPRT
+AU  - Canoski, Petar
+AU  - Spaseva, Vlatko
+AU  - Dimitrovski, Ivica
+AU  - Kitanovski, Ivan
+AU  - Lameski, Petre
+TI  - A Dataset-Centric Benchmark of Deep Learning Methods for Grape Leaf Disease Classification and Detection
+PY  - 2026
+UR  - https://arxiv.org/abs/2608.20608
+ER  - 
+TY  - RPRT
+AU  - Noyan, Mehmet Alican
+TI  - Uncovering bias in the PlantVillage dataset
+PY  - 2022
+UR  - https://arxiv.org/abs/2206.04374
+ER  - 
+TY  - JOUR
+AU  - Otsu, Nobuyuki
+TI  - A threshold selection method from gray-level histograms
+JO  - IEEE Transactions on Systems, Man, and Cybernetics
+VL  - 9
+IS  - 1
+SP  - 62
+EP  - 66
+PY  - 1979
+DO  - 10.1109/TSMC.1979.4310076
+ER  - 
+TY  - JOUR
+AU  - Haralick, Robert M.
+AU  - Shanmugam, K.
+AU  - Dinstein, Its'hak
+TI  - Textural features for image classification
+JO  - IEEE Transactions on Systems, Man, and Cybernetics
+VL  - SMC-3
+IS  - 6
+SP  - 610
+EP  - 621
+PY  - 1973
+DO  - 10.1109/TSMC.1973.4309314
+ER  - 
+TY  - JOUR
+AU  - Ojala, Timo
+AU  - Pietikäinen, Matti
+AU  - Mäenpää, Topi
+TI  - Multiresolution gray-scale and rotation invariant texture classification with local binary patterns
+JO  - IEEE Transactions on Pattern Analysis and Machine Intelligence
+VL  - 24
+IS  - 7
+SP  - 971
+EP  - 987
+PY  - 2002
+DO  - 10.1109/TPAMI.2002.1017623
+ER  - 
+TY  - JOUR
+AU  - Cortes, Corinna
+AU  - Vapnik, Vladimir
+TI  - Support-vector networks
+JO  - Machine Learning
+VL  - 20
+SP  - 273
+EP  - 297
+PY  - 1995
+DO  - 10.1007/BF00994018
+ER  - 
