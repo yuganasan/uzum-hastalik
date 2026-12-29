@@ -1,53 +1,66 @@
 # Crop Disease Detection for Vineyards
 
-EEM 463 Introduction to Image Processing, term project (Group 45).
-Classifies grapevine leaf photographs as **black rot, esca, healthy or leaf blight** with classical image processing and a linear SVM.
+Classifies grapevine leaf photographs as **black rot, esca, healthy or leaf blight** with classical image processing and an SVM. Every step can be inspected in a demo window.
 
-## Setup
+Group term project for EEM 463 Introduction to Image Processing, Eskişehir Technical University, Fall 2026.
+
+![Demo window](demo.png)
+
+## What we found
+- **The dataset had serious problems.** In the public GVLiD dataset, 1,068 of 3,477 files are exact copies, and 182 image groups carry two different disease labels. After cleaning, 2,046 images remain.
+- **On the cleaned images** the model reaches 97.9% accuracy and 91.7% balanced accuracy in grouped 5-fold cross-validation.
+- **It does not transfer to new environments yet.** See the table below.
+
+| Accuracy (%) | Tested on GVLiD | Tested on PlantVillage |
+|---|---|---|
+| **Trained on GVLiD** | 97.9 | 43.2 |
+| **Trained on PlantVillage** | 25.6 | 95.4 |
+
+Part of the score also reflects how the photographs were taken: the color of four small image corners alone gives 73.7% accuracy on GVLiD.
+
+## How it works
+1. **Leaf mask:** b* channel of L\*a\*b\*, Gaussian 5 × 5, Otsu threshold, closing 9 × 9, opening 5 × 5, largest region. Mean IoU is 0.933 on 509 PlantVillage images.
+2. **Lesions:** pixels inside the leaf that are neither green nor glare.
+3. **Features:** 55 from the leaf and 152 from the whole photograph (color, lesions, GLCM and LBP texture, symptom maps).
+4. **Classifier:** linear SVM with balanced class weights.
+
+## Run the demo
 Python 3.10 or newer:
 
 ```
 pip install -r requirements.txt
+python gui.py
 ```
 
-## Try it
-A trained model is included:
+On Windows you can also double-click `baslat.bat`. The demo has 50 example photographs (32 GVLiD, 18 PlantVillage). The two demo models were trained without them and classify 46 of the 50 correctly. The **Code** tab shows the code behind each step.
+
+From the command line:
 
 ```
 python predict.py examples/esca.jpg
-python predict.py examples/black_rot.jpg examples/healthy.jpg
 ```
-
-The example images are also part of the training data. They only show that the program runs, they do not measure its accuracy.
 
 ## Train again
 1. Download [GVLiD](https://data.mendeley.com/datasets/wkymf8bhcg/5) and extract the zip, then the `GVLiD.rar` inside it.
-2. Give the `DATASET` folder to the script. It cleans the dataset, runs 5-fold cross-validation and writes `model.joblib`.
+2. Give the `DATASET` folder to the script. It cleans the dataset, runs cross-validation and writes `model.joblib`.
 
 ```
 python train.py "C:/path/to/DATASET"
 ```
 
-## Results on cleaned GVLiD (2046 images)
-| | Accuracy | Balanced accuracy | Macro F1 |
-|---|---|---|---|
-| Report | 97.9% | 91.7% | 91.7% |
-| `train.py` | 98.1% | 92.4% | 92.4% |
-
-The method is the same. Small differences come from how the images are divided into folds.
-
-Black rot and leaf blight leaves are mostly photographed in the hand, esca and healthy ones as a whole canopy. Part of the score therefore reflects photographing style, and accuracy on a new vineyard may be lower.
+`train.py` gives 98.1% accuracy and 92.4% balanced accuracy. The small difference from the values above comes from how the images are divided into folds.
 
 ## Files
 | File | Purpose |
 |---|---|
+| `gui.py`, `baslat.bat` | Demo window |
+| `demo_gvlid.joblib`, `demo_plantvillage.joblib` | Demo models, trained without the 50 examples |
 | `train.py` | Final model: cleaning, evaluation, training |
-| `predict.py` | Prediction for new photographs |
-| `uzum_v2.py` | Leaf and lesion segmentation, leaf features. Run directly for the PlantVillage test |
-| `gvlid_test.py` | Scene features, duplicate search, comparison of raw and cleaned data |
-| `gvlid_kopya_listesi.csv` | Duplicate and conflicting images found in GVLiD |
-| `celisen_etiketler.jpg` | Examples of the same photograph under two labels |
-| `zotero_references.ris` | References for Zotero |
+| `predict.py`, `model.joblib` | Prediction from the command line |
+| `uzum_v2.py` | Leaf and lesion segmentation, leaf features |
+| `gvlid_test.py` | Whole-photograph features, duplicate search |
+| `gvlid_kopya_listesi.csv` | Duplicate and conflicting files found in GVLiD |
 
 ## Data
-Images: GVLiD, Shikalgar et al., Mendeley Data, V5, doi: 10.17632/wkymf8bhcg.5, CC BY 4.0. The images in this repository are resized.
+- GVLiD: Shikalgar et al., Mendeley Data, V5, doi: 10.17632/wkymf8bhcg.5, CC BY 4.0. Images in this repository are resized.
+- PlantVillage: Hughes and Salathé, arXiv:1511.08060.

@@ -3,3 +3,4 @@ opencv-python
 scikit-image
 scikit-learn==1.7.2
 joblib
+pillow
